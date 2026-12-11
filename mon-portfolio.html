@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nesrine Merchichi — Développeuse web</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --rose: #d9578b;
+      --rose-fonce: #9d315e;
+      --rose-clair: #fff0f6;
+      --texte: #392631;
+      --blanc: #fff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--texte);
+      background: #fffafd;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .conteneur {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 250, 253, 0.94);
+      border-bottom: 1px solid #f6dce8;
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      color: var(--rose-fonce);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .liens-nav {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .liens-nav a:hover {
+      color: var(--rose);
+    }
+
+    .bouton {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--blanc);
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .bouton:hover {
+      background: var(--rose-fonce);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 100px 0 90px;
+      background:
+        radial-gradient(circle at 85% 20%, #ffd5e6 0, transparent 26%),
+        linear-gradient(135deg, #fff7fb, #fff);
+    }
+
+    .hero-contenu {
+      max-width: 760px;
+    }
+
+    .etiquette {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--rose-fonce);
+      background: #ffe3ef;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 22px 0 16px;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: var(--rose);
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #705a66;
+      font-size: 1.15rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .lien-simple {
+      color: var(--rose-fonce);
+      font-weight: 700;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .fond-rose {
+      background: var(--rose-clair);
+    }
+
+    .titre-section {
+      margin-bottom: 12px;
+      color: var(--rose-fonce);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+    }
+
+    .intro-section {
+      max-width: 680px;
+      color: #705a66;
+    }
+
+    .apropos-grille {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .carte-profil {
+      padding: 30px;
+      border: 1px solid #f3d2e0;
+      border-radius: 24px;
+      background: white;
+      box-shadow: 0 18px 50px #a83d6b12;
+    }
+
+    .carte-profil h3 {
+      margin-bottom: 12px;
+      color: var(--rose-fonce);
+    }
+
+    .carte-profil p {
+      color: #705a66;
+    }
+
+    .competences {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .competence {
+      padding: 24px;
+      border: 1px solid #f4d9e5;
+      border-radius: 18px;
+      background: white;
+    }
+
+    .competence .icone {
+      font-size: 1.8rem;
+    }
+
+    .competence h3 {
+      margin: 10px 0 6px;
+      color: var(--rose-fonce);
+    }
+
+    .competence p {
+      color: #705a66;
+      font-size: 0.95rem;
+    }
+
+    .projets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .projet {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      border: 1px dashed #eab5cb;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fff, #ffe9f2);
+    }
+
+    .projet h3 {
+      color: var(--rose-fonce);
+    }
+
+    .projet p {
+      color: #705a66;
+    }
+
+    .projet-vide {
+      color: #9c8290;
+      font-size: 0.9rem;
+    }
+
+    .contact {
+      text-align: center;
+      background: linear-gradient(135deg, #ffe7f1, #fff7fb);
+    }
+
+    .contact .intro-section {
+      margin: 0 auto 24px;
+    }
+
+    footer {
+      padding: 24px 0;
+      color: #806b76;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .liens-nav {
+        gap: 12px;
+        font-size: 0.82rem;
+      }
+
+      .nav-bouton {
+        display: none;
+      }
+
+      .apropos-grille,
+      .competences,
+      .projets {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="conteneur">
+      <a class="logo" href="#accueil">Nesrine.</a>
+
+      <ul class="liens-nav">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a class="bouton nav-bouton" href="#contact">Me contacter</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="conteneur hero-contenu">
+        <span class="etiquette">Étudiante en développement web</span>
+        <h1>Bonjour, moi c’est <span>Nesrine Merchichi</span>.</h1>
+        <p>
+          Je découvre et j’apprends le développement web pour créer des expériences
+          numériques utiles, modernes et agréables à utiliser.
+        </p>
+        <div class="hero-actions">
+          <a class="bouton" href="#projets">Découvrir mes projets</a>
+          <a class="lien-simple" href="#apropos">En savoir plus ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="conteneur apropos-grille">
+        <div>
+          <p class="titre-section">À propos</p>
+          <h2>Curieuse, motivée et toujours prête à apprendre.</h2>
+          <p class="intro-section">
+            Je m’appelle Nesrine Merchichi et j’étudie le développement web.
+            J’aime apprendre comment les sites sont construits et transformer
+            des idées en pages claires, accessibles et joliment présentées.
+          </p>
+        </div>
+
+        <div class="carte-profil">
+          <h3>Mon objectif</h3>
+          <p>
+            Développer mes compétences, réaliser de nouveaux projets et progresser
+            chaque jour dans le monde du web.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fond-rose" id="competences">
+      <div class="conteneur">
+        <p class="titre-section">Ce que j’apprends</p>
+        <h2>Mes compétences</h2>
+        <p class="intro-section">
+          Je construis mes bases et je les renforce à travers la pratique.
+        </p>
+
+        <div class="competences">
+          <article class="competence">
+            <span class="icone">🎨</span>
+            <h3>HTML & CSS</h3>
+            <p>Créer et mettre en forme des pages web.</p>
+          </article>
+
+          <article class="competence">
+            <span class="icone">💻</span>
+            <h3>Développement web</h3>
+            <p>Apprendre à construire des sites modernes et adaptés aux écrans.</p>
+          </article>
+
+          <article class="competence">
+            <span class="icone">✨</span>
+            <h3>En progression</h3>
+            <p>De nouvelles compétences arrivent au fil de mon apprentissage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="conteneur">
+        <p class="titre-section">Portfolio</p>
+        <h2>Mes projets</h2>
+        <p class="intro-section">
+          Mes réalisations seront présentées ici au fur et à mesure.
+        </p>
+
+        <div class="projets">
+          <article class="projet">
+            <p class="projet-vide">Projet à ajouter</p>
+            <h3></h3>
+            <p></p>
+          </article>
+          <article class="projet">
+            <p class="projet-vide">Projet à ajouter</p>
+            <h3></h3>
+            <p></p>
+          </article>
+          <article class="projet">
+            <p class="projet-vide">Projet à ajouter</p>
+            <h3></h3>
+            <p></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="conteneur">
+        <p class="titre-section">Contact</p>
+        <h2>Parlons de vos idées</h2>
+        <p class="intro-section">
+          Vous souhaitez échanger ou suivre mon parcours ? Vous pourrez me contacter ici.
+        </p>
+        <a class="bouton" href="mailto:">M’envoyer un e-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="conteneur">
+      © 2026 Nesrine Merchichi · Portfolio personnel
+    </div>
+  </footer>
+</body>
+</html>
